@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FashionHub - ร้านค้าออนไลน์ขายเสื้อผ้า</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Header / Navigation -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>👗 Pangpon_shop</h1>
+                </div>
+
+                <nav class="nav">
+                    <a href="#" onclick="showPage('home')" class="nav-link active">หน้าหลัก</a>
+                    <a href="#" onclick="showPage('shop')" class="nav-link">ร้านค้า</a>
+                    <a href="#" onclick="showPage('about')" class="nav-link">เกี่ยวกับเรา</a>
+                </nav>
+
+                <div class="header-actions">
+                    <button class="user-btn" id="userBtn" onclick="toggleUserMenu()">
+                        <span class="user-icon">👤</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- User Menu Dropdown -->
+            <div class="user-menu" id="userMenu" style="display: none;">
+                <button onclick="showPage('login')" class="user-menu-item">เข้าสู่ระบบ</button>
+                <button class="user-menu-item" onclick="logout()" id="logoutBtn"
+                    style="display: none;">ออกจากระบบ</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+
+            <!-- Home Page -->
+            <div id="homePage" class="page active">
+                <!-- Hero Section -->
+                <section class="hero">
+                    <div class="hero-content">
+                        <h2>ยินดีต้อนรับสู่ Pangpon_shop</h2>
+                        <p>แฟชั่นสตรีที่มีสไตล์และคุณภาพสูง</p>
+                        <button class="btn btn-primary" onclick="showPage('shop')">เริ่มช้อปเลย →</button>
+                    </div>
+                </section>
+
+                <!-- Featured Products -->
+                <section class="section">
+                    <h2 class="section-title">สินค้าขายดี</h2>
+                    <div class="products-grid" id="featuredProducts">
+                        <!-- Products will be loaded here -->
+                    </div>
+                </section>
+            </div>
+
+            <!-- Shop Page -->
+            <div id="shopPage" class="page">
+                <!-- Filters -->
+                <section class="filters-section">
+                    <div class="filter-group">
+                        <input type="text" id="searchInput" placeholder="ค้นหาชื่อ หรือ รหัสสินค้า..."
+                            class="search-input" onkeyup="filterProducts()">
+                    </div>
+
+                    <div class="filter-group">
+                        <label>หมวดหมู่:</label>
+                        <div class="category-buttons">
+                            <button class="category-btn active" onclick="filterByCategory('all')">ทั้งหมด</button>
+                            <button class="category-btn" onclick="filterByCategory('เสื้อ')">เสื้อ</button>
+                            <button class="category-btn" onclick="filterByCategory('กางเกง')">กางเกง</button>
+                            <button class="category-btn" onclick="filterByCategory('ชุดเดรส')">ชุดเดรส</button>
+                            <button class="category-btn" onclick="filterByCategory('เสื้อโค้ท')">เสื้อโค้ท</button>
+                            <button class="category-btn" onclick="filterByCategory('กำไล')">กำไล</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Products Grid -->
+                <section class="section">
+                    <h2 class="section-title">สินค้าทั้งหมด</h2>
+                    <div class="products-grid" id="shopProducts">
+                        <!-- Products will be loaded here -->
+                    </div>
+                </section>
+            </div>
+
+            <!-- Cart Page -->
+            <div id="cartPage" class="page">
+                <h2 class="section-title">ตะกร้าสินค้า</h2>
+
+                <div class="cart-container">
+                    <div class="cart-items" id="cartItems">
+                        <!-- Cart items will be loaded here -->
+                    </div>
+
+                    <div class="cart-summary">
+                        <h3>สรุปการสั่งซื้อ</h3>
+                        <div class="summary-row">
+                            <span>รวมสินค้า:</span>
+                            <span id="subtotal">฿0</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>ค่าจัดส่ง:</span>
+                            <span>฿50</span>
+                        </div>
+                        <div class="summary-row total">
+                            <span>รวมทั้งหมด:</span>
+                            <span id="total">฿50</span>
+                        </div>
+                        <button class="btn btn-primary btn-block" onclick="proceedCheckout()">
+                            ดำเนินการชำระเงิน
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Login Page -->
+            <div id="loginPage" class="page">
+                <div class="form-container">
+                    <h2>เข้าสู่ระบบ</h2>
+                    <form onsubmit="handleLogin(event)">
+                        <div class="form-group">
+                            <label>อีเมล:</label>
+                            <input type="email" id="loginEmail" required>
+                        </div>
+                        <div class="form-group">
+                            <label>รหัสผ่าน:</label>
+                            <input type="password" id="loginPassword" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">เข้าสู่ระบบ</button>
+                    </form>
+                    <p class="text-center">ยังไม่มีบัญชี? <a href="#" onclick="showPage('register')">สมัครสมาชิก</a></p>
+                </div>
+            </div>
+
+            <!-- Register Page -->
+            <div id="registerPage" class="page">
+                <div class="form-container">
+                    <h2>สมัครสมาชิก</h2>
+                    <form onsubmit="handleRegister(event)">
+                        <div class="form-group">
+                            <label>ชื่อ:</label>
+                            <input type="text" id="regName" required>
+                        </div>
+                        <div class="form-group">
+                            <label>อีเมล:</label>
+                            <input type="email" id="regEmail" required>
+                        </div>
+                        <div class="form-group">
+                            <label>รหัสผ่าน:</label>
+                            <input type="password" id="regPassword" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">สมัครสมาชิก</button>
+                    </form>
+                    <p class="text-center">มีบัญชีแล้ว? <a href="#" onclick="showPage('login')">เข้าสู่ระบบ</a></p>
+                </div>
+            </div>
+
+            <!-- Checkout Page -->
+            <div id="checkoutPage" class="page">
+                <h2 class="section-title">ชำระเงิน</h2>
+
+                <div class="checkout-container">
+                    <form onsubmit="handleCheckout(event)">
+                        <!-- Shipping Address -->
+                        <section class="checkout-section">
+                            <h3>ที่อยู่จัดส่ง</h3>
+                            <div class="form-group">
+                                <label>ชื่อผู้รับ:</label>
+                                <input type="text" id="shipName" required>
+                            </div>
+                            <div class="form-group">
+                                <label>ที่อยู่:</label>
+                                <input type="text" id="shipAddress" required>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>จังหวัด:</label>
+                                    <input type="text" id="shipProvince" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>รหัสไปรษณีย์:</label>
+                                    <input type="text" id="shipZip" required>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- Payment Method -->
+                        <section class="checkout-section">
+                            <h3>วิธีการชำระเงิน</h3>
+                            <div class="payment-options">
+                                <label class="payment-option">
+                                    <input type="radio" name="payment" value="bank" checked>
+                                    <span>โอนเงินผ่านธนาคาร</span>
+                                </label>
+                                <label class="payment-option">
+                                    <input type="radio" name="payment" value="cod">
+                                    <span>ชำระเงินปลายทาง</span>
+                                </label>
+                                <label class="payment-option">
+                                    <input type="radio" name="payment" value="card">
+                                    <span>บัตรเครดิต/เดบิต</span>
+                                </label>
+                            </div>
+                        </section>
+
+                        <!-- Order Summary -->
+                        <section class="checkout-section">
+                            <h3>สรุปการสั่งซื้อ</h3>
+                            <div id="checkoutSummary" class="checkout-summary">
+                                <!-- Summary will be loaded here -->
+                            </div>
+                        </section>
+
+                        <button type="submit" class="btn btn-primary btn-block btn-large">ยืนยันการชำระเงิน</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- About Page -->
+            <div id="aboutPage" class="page">
+                <section class="about-section">
+                    <h2>เกี่ยวกับ Pangpond Shop</h2>
+                    <p>Pangpond Shop คือร้านค้าออนไลน์ที่เชี่ยวชาญในการขายเสื้อผ้าแฟชั่นสตรี ที่มีคุณภาพสูง
+                        และราคาที่เหมาะสม</p>
+                    <p>เราเลือกสรรสินค้าจากผู้ผลิตที่ดีที่สุด เพื่อให้ลูกค้าของเราได้รับสินค้าที่มีคุณภาพและสไตล์</p>
+
+                    <h3>ทำไมเลือก Pangpond Shop?</h3>
+                    <ul class="features-list">
+                        <li>✓ สินค้าคุณภาพสูง</li>
+                        <li>✓ ราคาแข่งขันที่สุด</li>
+                        <li>✓ ส่งสินค้าอย่างปลอดภัย</li>
+                        <li>✓ บริการลูกค้าชั้นเยี่ยม</li>
+                        <li>✓ รับแลกเปลี่ยนสินค้า 7 วัน</li>
+                    </ul>
+                </section>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Pangpond Shop</h3>
+                    <p>ร้านค้าออนไลน์ขายเสื้อผ้า</p>
+                </div>
+                <div class="footer-section">
+                    <h3>เมนู</h3>
+                    <a href="#" onclick="showPage('home')">หน้าหลัก</a>
+                    <a href="#" onclick="showPage('shop')">ร้านค้า</a>
+                </div>
+                <div class="footer-section">
+                    <h3>ติดต่อเรา</h3>
+                    <p>📞 02-XXXX-XXXX</p>
+                    <p>📧 info@fashionhub.com</p>
+                </div>
+                <div class="footer-section">
+                    <h3>ตามเรา</h3>
+                    <a href="https://www.facebook.com/name.Pangponn">Facebook</a>
+                    <a href="#">Instagram</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Pangpond Shop. สงวนสิทธิ์ทั้งหมด</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
